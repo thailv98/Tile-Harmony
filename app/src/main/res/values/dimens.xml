@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="icon_button">48dp</dimen>
+    <dimen name="button_width">240dp</dimen>
+    <dimen name="button_height">58dp</dimen>
+    <dimen name="tray_slot_gap">2dp</dimen>
+</resources>

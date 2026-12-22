@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.frenzy.tileharmony.ui.home.HomeViewModel" />
+    </data>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            app:srcCompat="@drawable/bg_resonance" />
+
+        <LinearLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding">
+
+            <FrameLayout
+                android:layout_width="250dp"
+                android:layout_height="152dp">
+
+                <ImageView
+                    style="@style/HeroTile"
+                    android:layout_gravity="start|bottom"
+                    android:layout_marginBottom="12dp"
+                    android:rotation="-12"
+                    android:translationX="8dp"
+                    app:srcCompat="@drawable/tile_lotus" />
+
+                <ImageView
+                    style="@style/HeroTile"
+                    android:layout_gravity="end|bottom"
+                    android:layout_marginBottom="12dp"
+                    android:rotation="12"
+                    android:translationX="-8dp"
+                    app:srcCompat="@drawable/tile_leaf" />
+
+                <ImageView
+                    style="@style/HeroTile"
+                    android:layout_gravity="center_horizontal|top"
+                    app:srcCompat="@drawable/tile_note" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:includeFontPadding="false"
+                android:text="@string/title_tile"
+                android:textAppearance="@style/Text"
+                android:textColor="@color/gold"
+                android:textSize="34sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-20dp"
+                android:includeFontPadding="false"
+                android:text="@string/title_harmony"
+                android:textAppearance="@style/Text"
+                android:textSize="52sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tagline"
+                android:textAppearance="@style/Text.Muted" />
+
+            <Button
+                android:id="@+id/btnPlay"
+                style="@style/Button.Primary"
+                android:layout_marginTop="36dp"
+                android:text="@string/play" />
+
+            <Button
+                android:id="@+id/btnSettings"
+                style="@style/Button"
+                android:layout_marginTop="14dp"
+                android:text="@string/settings" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@{@string/best_score_format(viewModel.bestScore)}"
+                android:textAppearance="@style/Text.Muted" />
+        </LinearLayout>
+    </FrameLayout>
+</layout>

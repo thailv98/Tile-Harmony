@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_card"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/paused"
+            android:textAppearance="@style/Text.Title" />
+
+        <Button
+            android:id="@+id/btnResume"
+            style="@style/Button.Primary"
+            android:layout_marginTop="12dp"
+            android:text="@string/resume" />
+
+        <Button
+            android:id="@+id/btnEndGame"
+            style="@style/Button"
+            android:layout_marginTop="12dp"
+            android:text="@string/end_game" />
+
+        <Button
+            android:id="@+id/btnHome"
+            style="@style/Button"
+            android:layout_marginTop="12dp"
+            android:text="@string/home" />
+
+        <Button
+            android:id="@+id/btnPreviewWin"
+            style="@style/Button"
+            android:layout_marginTop="12dp"
+            android:text="@string/preview_win"
+            android:textSize="16sp" />
+    </LinearLayout>
+</layout>

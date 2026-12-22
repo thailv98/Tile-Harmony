@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Surroundings: deep teal, so the ivory tiles carry the light -->
+    <color name="background_top">#0F4A4C</color>
+    <color name="background_bottom">#08262B</color>
+    <color name="surface">#17595A</color>
+    <color name="surface_edge">#0A3639</color>
+    <color name="surface_pressed">#124A4B</color>
+    <color name="card">#0E4245</color>
+    <color name="slot">#0D3F41</color>
+    <color name="resonance">#1FFFF6E3</color>
+    <color name="resonance_strong">#38FFF6E3</color>
+
+    <!-- Tiles and text -->
+    <color name="ivory">#FFF6E3</color>
+    <color name="tile_edge">#D8B984</color>
+    <color name="tile_outline">#33604A22</color>
+    <color name="tile_covered">#A9AE9C</color>
+    <color name="tile_covered_edge">#7C8474</color>
+    <color name="text_muted">#A9CBC4</color>
+
+    <!-- Accents -->
+    <color name="coral">#FF7A59</color>
+    <color name="coral_edge">#C24E33</color>
+    <color name="coral_pressed">#EE6946</color>
+    <color name="on_coral">#3A1108</color>
+    <color name="gold">#FFC857</color>
+
+    <!-- Tile motifs, tuned for contrast on ivory -->
+    <color name="motif_coral">#E8573A</color>
+    <color name="motif_gold">#F2A81D</color>
+    <color name="motif_teal">#1B8A84</color>
+    <color name="motif_leaf">#4E9A3B</color>
+    <color name="motif_sky">#3F9BD1</color>
+    <color name="motif_plum">#7A4B9E</color>
+    <color name="motif_rose">#D94A7B</color>
+    <color name="motif_ink">#22485C</color>
+</resources>

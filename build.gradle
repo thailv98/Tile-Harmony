@@ -1,0 +1,25 @@
+// Versions match the Catch-Fruits project so both build with the same toolchain.
+buildscript {
+    ext.kotlin_version = '1.8.20'
+    ext.gradle_version = '8.5.0'
+    ext.appcompat_version = '1.6.1'
+    ext.constraintlayout_version = '2.1.4'
+    // Same version appcompat 1.6.1 resolves; the -ktx artifact adds `by viewModels()`.
+    ext.activity_version = '1.6.0'
+
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:$gradle_version"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.TileHarmony" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/background_top</item>
+        <item name="colorPrimaryDark">@color/background_bottom</item>
+        <item name="colorAccent">@color/coral</item>
+        <item name="android:windowBackground">@drawable/bg_screen</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.TileHarmony.Dialog</item>
+    </style>
+
+    <style name="ThemeOverlay.TileHarmony.Dialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="Text" parent="TextAppearance.AppCompat">
+        <item name="fontFamily">@font/baloo2_bold</item>
+        <item name="android:textColor">@color/ivory</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="Text.Title">
+        <item name="android:textSize">28sp</item>
+    </style>
+
+    <style name="Text.Muted">
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Button" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:layout_width">@dimen/button_width</item>
+        <item name="android:layout_height">@dimen/button_height</item>
+        <item name="android:background">@drawable/btn_secondary</item>
+        <item name="android:textAppearance">@style/Text</item>
+        <item name="fontFamily">@font/baloo2_bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/ivory</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="Button.Primary">
+        <item name="android:background">@drawable/btn_primary</item>
+        <item name="android:textColor">@color/on_coral</item>
+    </style>
+
+    <style name="IconButton" parent="">
+        <item name="android:layout_width">@dimen/icon_button</item>
+        <item name="android:layout_height">@dimen/icon_button</item>
+        <item name="android:background">@drawable/btn_secondary</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:scaleType">center</item>
+    </style>
+
+    <style name="SettingSwitch" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:textAppearance">@style/Text</item>
+    </style>
+
+    <!-- Decorative tiles on the home screen -->
+    <style name="HeroTile" parent="">
+        <item name="android:layout_width">92dp</item>
+        <item name="android:layout_height">101dp</item>
+        <item name="android:background">@drawable/bg_tile</item>
+        <item name="android:paddingLeft">15dp</item>
+        <item name="android:paddingTop">15dp</item>
+        <item name="android:paddingRight">15dp</item>
+        <item name="android:paddingBottom">24dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+</resources>

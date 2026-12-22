@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.frenzy.tileharmony.ui.settings.SettingsViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                style="@style/IconButton"
+                android:contentDescription="@string/back"
+                app:srcCompat="@drawable/ic_back" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/settings"
+                android:textAppearance="@style/Text.Title" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="8dp">
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchSound"
+                style="@style/SettingSwitch"
+                android:checked="@{viewModel.settings.soundEnabled}"
+                android:onCheckedChanged="@{(view, checked) -> viewModel.setSoundEnabled(checked)}"
+                android:text="@string/sound_effects" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchMusic"
+                style="@style/SettingSwitch"
+                android:checked="@{viewModel.settings.musicEnabled}"
+                android:onCheckedChanged="@{(view, checked) -> viewModel.setMusicEnabled(checked)}"
+                android:text="@string/music" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchVibration"
+                style="@style/SettingSwitch"
+                android:checked="@{viewModel.settings.vibrationEnabled}"
+                android:onCheckedChanged="@{(view, checked) -> viewModel.setVibrationEnabled(checked)}"
+                android:text="@string/vibration" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvVersion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:textAppearance="@style/Text.Muted" />
+    </LinearLayout>
+</layout>

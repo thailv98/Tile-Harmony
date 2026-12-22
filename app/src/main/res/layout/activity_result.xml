@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.frenzy.tileharmony.ui.result.ResultViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="bottom"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_marginHorizontal="6dp"
+                android:importantForAccessibility="no"
+                android:src="@{viewModel.won ? @drawable/ic_star_on : @drawable/ic_star_off}" />
+
+            <ImageView
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_marginHorizontal="6dp"
+                android:importantForAccessibility="no"
+                android:src="@{viewModel.won ? @drawable/ic_star_on : @drawable/ic_star_off}" />
+
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_marginHorizontal="6dp"
+                android:importantForAccessibility="no"
+                android:src="@{viewModel.won ? @drawable/ic_star_on : @drawable/ic_star_off}" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="@{viewModel.won ? @string/result_won : @string/result_lost}"
+            android:textAppearance="@style/Text.Title"
+            android:textSize="32sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@{viewModel.won ? @string/result_won_message : @string/result_lost_message}"
+            android:textAppearance="@style/Text.Muted" />
+
+        <LinearLayout
+            android:layout_width="@dimen/button_width"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/bg_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/score"
+                android:textAppearance="@style/Text.Muted" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:text="@{String.valueOf(viewModel.score)}"
+                android:textAppearance="@style/Text"
+                android:textColor="@color/gold"
+                android:textSize="44sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{@string/best_score_format(viewModel.bestScore)}"
+                android:textAppearance="@style/Text.Muted" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnPlayAgain"
+            style="@style/Button.Primary"
+            android:layout_marginTop="28dp"
+            android:text="@string/play_again" />
+
+        <Button
+            android:id="@+id/btnHome"
+            style="@style/Button"
+            android:layout_marginTop="14dp"
+            android:text="@string/home" />
+    </LinearLayout>
+</layout>

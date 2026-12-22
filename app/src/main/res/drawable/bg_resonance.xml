@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="400dp"
+    android:viewportWidth="360"
+    android:viewportHeight="400">
+    <path
+        android:pathData="M140,200a40,40 0,1 0,80 0a40,40 0,1 0,-80 0z"
+        android:strokeWidth="2"
+        android:strokeColor="@color/resonance"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M100,200a80,80 0,1 0,160 0a80,80 0,1 0,-160 0z"
+        android:strokeWidth="2"
+        android:strokeColor="@color/resonance"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M60,200a120,120 0,1 0,240 0a120,120 0,1 0,-240 0z"
+        android:strokeWidth="2"
+        android:strokeColor="@color/resonance"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M20,200a160,160 0,1 0,320 0a160,160 0,1 0,-320 0z"
+        android:strokeWidth="2"
+        android:strokeColor="@color/resonance"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M-20,200a200,200 0,1 0,400 0a200,200 0,1 0,-400 0z"
+        android:strokeWidth="2"
+        android:strokeColor="@color/resonance"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M-60,200a240,240 0,1 0,480 0a240,240 0,1 0,-480 0z"
+        android:strokeWidth="2"
+        android:strokeColor="@color/resonance"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
