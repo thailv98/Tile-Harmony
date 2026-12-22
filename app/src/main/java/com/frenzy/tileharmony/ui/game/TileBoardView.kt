@@ -32,9 +32,9 @@ class TileBoardView @JvmOverloads constructor(
     /** Ids of the tiles to highlight. Settable from layouts (`app:hintedTiles`). */
     var hintedTiles: Set<Int>? = null
         set(value) {
-            if (field == value) return
+            val changed = field.orEmpty() != value.orEmpty()
             field = value
-            tileViews().forEach { view -> view.tile?.let { show(view, it) } }
+            if (changed) tileViews().forEach { view -> view.tile?.let { show(view, it) } }
         }
 
     /** Called when an uncovered tile is tapped. */

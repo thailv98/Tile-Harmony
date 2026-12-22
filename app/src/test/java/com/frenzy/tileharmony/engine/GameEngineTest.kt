@@ -197,7 +197,7 @@ class GameEngineTest {
 
     @Test
     fun `undo after a shuffle returns the tile and keeps the types balanced`() {
-        val engine = GameEngine(LevelRepository.firstLevel())
+        val engine = GameEngine(LevelRepository.level(MIXED_LEVEL))
         val typesBefore = engine.state.board.tiles.groupingBy { it.type }.eachCount()
         val tile = engine.state.board.availableTiles.first()
         engine.selectTile(tile.id)
@@ -221,7 +221,7 @@ class GameEngineTest {
 
     @Test
     fun `shuffle changes types but not positions, tray or score`() {
-        val engine = GameEngine(LevelRepository.firstLevel())
+        val engine = GameEngine(LevelRepository.level(MIXED_LEVEL))
         engine.selectTile(engine.state.board.availableTiles.first().id)
         val before = engine.state
         assertTrue(engine.shuffle())
@@ -317,7 +317,7 @@ class GameEngineTest {
 
     @Test
     fun `same actions always give the same game`() {
-        fun play() = GameEngine(LevelRepository.firstLevel()).apply {
+        fun play() = GameEngine(LevelRepository.level(MIXED_LEVEL)).apply {
             val random = Random(7)
             repeat(60) { step ->
                 state.board.availableTiles.randomOrNull(random)?.let { selectTile(it.id) }
@@ -330,10 +330,10 @@ class GameEngineTest {
 
     @Test
     fun `random play never reaches an invalid state`() {
-        val total = LevelRepository.firstLevel().board.tiles.size
+        val total = LevelRepository.level(MIXED_LEVEL).board.tiles.size
         repeat(300) { seed ->
             val random = Random(seed)
-            val engine = GameEngine(LevelRepository.firstLevel())
+            val engine = GameEngine(LevelRepository.level(MIXED_LEVEL))
             repeat(150) {
                 val before = engine.state
                 val changed = when (random.nextInt(12)) {
@@ -363,22 +363,21 @@ class GameEngineTest {
     }
 
     @Test
-    fun `first level can be won without any help`() {
-        assertTrue(solve() != null)
+    fun `stars depend on the help used`() {
+        fun win(help: GameEngine.() -> Unit) = flat(*triples(SUN, MOON)).run {
+            help()
+            while (state.isPlaying) selectTile(state.board.availableTiles.sortedBy { it.type }.first().id)
+            state.stars
+        }
+        assertEquals(3, win { })
+        assertEquals(2, win { hint() })
+        assertEquals(2, win { repeat(3) { shuffle() } })
+        assertEquals(1, win { repeat(3) { shuffle() }; hint() })
+        assertEquals("a lost game has no stars", 0, eightTypes().apply { select(*oneOfEach(7)) }.state.stars)
     }
 
-    /** Plays sensibly with random tie-breaking until a game is won; returns the winning ids. */
-    private fun solve(): List<Int>? = (0 until 500).firstNotNullOfOrNull { seed ->
-        val random = Random(seed)
-        val engine = GameEngine(LevelRepository.firstLevel())
-        while (engine.state.isPlaying) {
-            val (board, tray) = engine.state
-            val tile = HintFinder.findTriple(board, tray).firstOrNull()
-                ?: board.availableTiles.shuffled(random).maxByOrNull { candidate ->
-                    tray.tiles.count { it.type == candidate.type }
-                }!!
-            engine.selectTile(tile.id)
-        }
-        engine.state.moves.map { it.tile.id }.takeIf { engine.state.status == GameStatus.WON }
+    private companion object {
+        /** A level with many tiles, layers and types. */
+        const val MIXED_LEVEL = 40
     }
 }

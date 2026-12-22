@@ -26,9 +26,23 @@
         <item name="android:textSize">28sp</item>
     </style>
 
+    <!-- For titles too long to sit at Text.Title size between two header items -->
+    <style name="Text.Heading">
+        <item name="android:textSize">22sp</item>
+    </style>
+
     <style name="Text.Muted">
         <item name="android:textColor">@color/text_muted</item>
         <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Text.Small" parent="Text.Muted">
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Text.Value">
+        <item name="android:textColor">@color/gold</item>
+        <item name="android:textSize">22sp</item>
     </style>
 
     <style name="Button" parent="Widget.AppCompat.Button.Borderless">
@@ -55,6 +69,40 @@
         <item name="android:paddingLeft">20dp</item>
         <item name="android:paddingRight">20dp</item>
         <item name="android:paddingBottom">5dp</item>
+    </style>
+
+    <!-- Two buttons sharing a row; set the weight in the layout -->
+    <style name="Button.Half">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingLeft">4dp</item>
+        <item name="android:paddingRight">4dp</item>
+        <item name="android:paddingBottom">5dp</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="CoinPill" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="android:textAppearance">@style/Text</item>
+    </style>
+
+    <style name="StatLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAppearance">@style/Text.Small</item>
+    </style>
+
+    <style name="StatValue" parent="StatLabel">
+        <item name="android:textAppearance">@style/Text.Value</item>
     </style>
 
     <style name="IconButton" parent="">

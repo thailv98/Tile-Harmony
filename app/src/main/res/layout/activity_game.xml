@@ -27,7 +27,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@{@string/level_format(viewModel.state.levelNumber)}"
+            android:text="@{viewModel.state.daily ? @string/daily_challenge : @string/level_format(viewModel.state.number)}"
             android:textAppearance="@style/Text.Title"
             app:layout_constraintBottom_toBottomOf="@id/btnPause"
             app:layout_constraintEnd_toEndOf="parent"

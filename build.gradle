@@ -6,6 +6,7 @@ buildscript {
     ext.constraintlayout_version = '2.1.4'
     // Same version appcompat 1.6.1 resolves; the -ktx artifact adds `by viewModels()`.
     ext.activity_version = '1.6.0'
+    ext.datastore_version = '1.0.0'
 
     repositories {
         google()

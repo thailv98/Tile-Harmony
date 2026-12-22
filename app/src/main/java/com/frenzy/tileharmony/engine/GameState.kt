@@ -36,6 +36,18 @@ data class GameState(
     val canHint: Boolean
         get() = isPlaying && hintsLeft > 0 && hintedTileIds.isEmpty()
 
+    /** Stars for a won game: three without help, two with up to three uses of help, else one. */
+    val stars: Int
+        get() = when {
+            status != GameStatus.WON -> 0
+            helpUsed == 0 -> 3
+            helpUsed <= USES_PER_GAME -> 2
+            else -> 1
+        }
+
+    private val helpUsed: Int
+        get() = 3 * USES_PER_GAME - undosLeft - shufflesLeft - hintsLeft
+
     companion object {
         /** How often each of Undo, Shuffle and Hint can be used in one game. */
         const val USES_PER_GAME = 3

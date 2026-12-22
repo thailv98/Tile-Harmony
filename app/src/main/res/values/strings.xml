@@ -8,7 +8,14 @@
     <!-- Home -->
     <string name="play">Play</string>
     <string name="settings">Settings</string>
-    <string name="best_score_format">Best score: %1$d</string>
+    <string name="play_level">Play level %1$d</string>
+    <string name="play_all_done">All levels complete</string>
+    <string name="daily_challenge">Daily</string>
+    <string name="daily_open">Daily challenge  +%1$d</string>
+    <string name="daily_done">Daily done. New one tomorrow</string>
+    <string name="levels">Levels</string>
+    <string name="achievements">Achievements</string>
+    <string name="coins_description">%1$d coins</string>
 
     <!-- Gameplay -->
     <string name="pause">Pause</string>
@@ -39,6 +46,55 @@
     <string name="result_won_message">You cleared every tile.</string>
     <string name="result_lost_message">Take a breath and try again.</string>
     <string name="play_again">Play again</string>
+
+    <string name="next_level">Next level</string>
+    <string name="result_daily_message">Come back tomorrow for a new board.</string>
+    <string name="result_stars_message">Win without help for three stars.</string>
+    <string name="best_format">Best: %1$d</string>
+    <string name="total_format">Total: %1$d</string>
+    <string name="coins">Coins</string>
+    <string name="coins_gain">+%1$d</string>
+    <string name="achievement_unlocked">New achievement</string>
+
+    <!-- Levels -->
+    <string name="levels_summary">%1$d of %2$d levels  ·  %3$d of %4$d stars</string>
+    <string name="level_locked">Level %1$d, locked</string>
+    <string name="level_next">Level %1$d, not completed</string>
+    <string name="level_completed">Level %1$d, completed with %2$d of 3 stars</string>
+
+    <!-- Statistics and achievements -->
+    <string name="stat_levels">Levels</string>
+    <string name="stat_stars">Stars</string>
+    <string name="stat_best_score">Best score</string>
+    <string name="stat_wins">Games won</string>
+    <string name="stat_streak">Best streak</string>
+    <string name="stat_tiles">Tiles matched</string>
+    <string name="progress_format">%1$d/%2$d</string>
+    <string name="achievement_done">Done</string>
+    <string name="goal_levels">Complete levels: %1$d</string>
+    <string name="goal_win_streak">Win games in a row: %1$d</string>
+    <string name="goal_daily">Complete daily challenges: %1$d</string>
+    <string name="goal_tiles">Match tiles: %1$d</string>
+    <string name="goal_stars">Collect stars: %1$d</string>
+    <string name="goal_perfect">Levels with three stars: %1$d</string>
+    <string name="goal_games">Play games: %1$d</string>
+    <string name="achievement_levels_1">First note</string>
+    <string name="achievement_levels_10">Finding the rhythm</string>
+    <string name="achievement_levels_30">Halfway song</string>
+    <string name="achievement_levels_60">Grand finale</string>
+    <string name="achievement_streak_3">On a roll</string>
+    <string name="achievement_streak_10">Unbroken melody</string>
+    <string name="achievement_daily_1">Good morning</string>
+    <string name="achievement_daily_7">Seven suns</string>
+    <string name="achievement_daily_30">Moon cycle</string>
+    <string name="achievement_tiles_300">Tile tapper</string>
+    <string name="achievement_tiles_1500">Tile collector</string>
+    <string name="achievement_tiles_5000">Tile master</string>
+    <string name="achievement_perfect_1">Pure tone</string>
+    <string name="achievement_perfect_20">Perfect pitch</string>
+    <string name="achievement_stars_90">Stargazer</string>
+    <string name="achievement_stars_180">Full constellation</string>
+    <string name="achievement_games_50">Regular player</string>
 
     <!-- Tile names, read out by screen readers -->
     <string name="tile_sun">Sun tile</string>

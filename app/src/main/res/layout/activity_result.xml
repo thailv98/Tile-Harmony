@@ -3,107 +3,169 @@
 
     <data>
 
+        <import type="android.view.View" />
+
         <variable
             name="viewModel"
             type="com.frenzy.tileharmony.ui.result.ResultViewModel" />
     </data>
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="@dimen/screen_padding">
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:padding="@dimen/screen_padding"
+        android:scrollbars="none">
 
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:clipChildren="false"
-            android:gravity="bottom"
-            android:orientation="horizontal">
-
-            <ImageView
-                android:id="@+id/starLeft"
-                android:layout_width="64dp"
-                android:layout_height="64dp"
-                android:layout_marginHorizontal="6dp"
-                android:importantForAccessibility="no"
-                android:src="@{viewModel.won ? @drawable/ic_star_on : @drawable/ic_star_off}" />
-
-            <ImageView
-                android:id="@+id/starMiddle"
-                android:layout_width="88dp"
-                android:layout_height="88dp"
-                android:layout_marginHorizontal="6dp"
-                android:importantForAccessibility="no"
-                android:src="@{viewModel.won ? @drawable/ic_star_on : @drawable/ic_star_off}" />
-
-            <ImageView
-                android:id="@+id/starRight"
-                android:layout_width="64dp"
-                android:layout_height="64dp"
-                android:layout_marginHorizontal="6dp"
-                android:importantForAccessibility="no"
-                android:src="@{viewModel.won ? @drawable/ic_star_on : @drawable/ic_star_off}" />
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:gravity="center"
-            android:text="@{viewModel.won ? @string/result_won : @string/result_lost}"
-            android:textAppearance="@style/Text.Title"
-            android:textSize="32sp" />
-
-        <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="@{viewModel.won ? @string/result_won_message : @string/result_lost_message}"
-            android:textAppearance="@style/Text.Muted" />
-
-        <LinearLayout
-            android:layout_width="@dimen/button_width"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:background="@drawable/bg_card"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/score"
+                android:text="@{viewModel.daily ? @string/daily_challenge : @string/level_format(viewModel.result.number)}"
                 android:textAppearance="@style/Text.Muted" />
 
-            <TextView
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:includeFontPadding="false"
-                android:text="@{String.valueOf(viewModel.score)}"
-                android:textAppearance="@style/Text"
-                android:textColor="@color/gold"
-                android:textSize="44sp" />
+                android:clipChildren="false"
+                android:gravity="bottom"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/starLeft"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@{viewModel.result.stars >= 1 ? @drawable/ic_star_on : @drawable/ic_star_off}" />
+
+                <ImageView
+                    android:id="@+id/starMiddle"
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@{viewModel.result.stars >= 3 ? @drawable/ic_star_on : @drawable/ic_star_off}" />
+
+                <ImageView
+                    android:id="@+id/starRight"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@{viewModel.result.stars >= 2 ? @drawable/ic_star_on : @drawable/ic_star_off}" />
+            </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@{@string/best_score_format(viewModel.bestScore)}"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@{viewModel.won ? @string/result_won : @string/result_lost}"
+                android:textAppearance="@style/Text.Title"
+                android:textSize="32sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@{context.getString(viewModel.message)}"
                 android:textAppearance="@style/Text.Muted" />
+
+            <LinearLayout
+                android:layout_width="@dimen/menu_width"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_card"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:paddingVertical="14dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/score"
+                        android:textAppearance="@style/Text.Muted" />
+
+                    <TextView
+                        style="@style/StatValue"
+                        android:text="@{String.valueOf(viewModel.result.score)}"
+                        android:textSize="34sp" />
+
+                    <TextView
+                        style="@style/StatLabel"
+                        android:text="@{@string/best_format(viewModel.summary.bestScore)}" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/coins"
+                        android:textAppearance="@style/Text.Muted" />
+
+                    <TextView
+                        style="@style/StatValue"
+                        android:text="@{@string/coins_gain(viewModel.summary.coinsEarned)}"
+                        android:textSize="34sp" />
+
+                    <TextView
+                        style="@style/StatLabel"
+                        android:text="@{@string/total_format(viewModel.summary.totalCoins)}" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/achievements"
+                android:layout_width="@dimen/menu_width"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <Button
+                android:id="@+id/btnNext"
+                style="@style/Button.Primary"
+                android:layout_width="@dimen/menu_width"
+                android:layout_marginTop="20dp"
+                android:text="@string/next_level"
+                android:visibility="@{viewModel.hasNextLevel ? View.VISIBLE : View.GONE}" />
+
+            <LinearLayout
+                android:layout_width="@dimen/menu_width"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPlayAgain"
+                    style="@style/Button.Half"
+                    android:layout_marginEnd="12dp"
+                    android:text="@string/play_again"
+                    android:visibility="@{viewModel.canPlayAgain ? View.VISIBLE : View.GONE}" />
+
+                <Button
+                    android:id="@+id/btnHome"
+                    style="@style/Button.Half"
+                    android:text="@string/home" />
+            </LinearLayout>
         </LinearLayout>
-
-        <Button
-            android:id="@+id/btnPlayAgain"
-            style="@style/Button.Primary"
-            android:layout_marginTop="28dp"
-            android:text="@string/play_again" />
-
-        <Button
-            android:id="@+id/btnHome"
-            style="@style/Button"
-            android:layout_marginTop="14dp"
-            android:text="@string/home" />
-    </LinearLayout>
+    </ScrollView>
 </layout>

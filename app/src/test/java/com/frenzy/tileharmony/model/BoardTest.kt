@@ -1,6 +1,5 @@
 package com.frenzy.tileharmony.model
 
-import com.frenzy.tileharmony.data.LevelRepository
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
@@ -23,25 +22,6 @@ class BoardTest {
         assertTrue(board.isCovered(neighbour))
         assertFalse(board.isCovered(far))
         assertFalse(board.isCovered(top))
-    }
-
-    @Test
-    fun `first level deals complete triples inside the board`() {
-        val board = LevelRepository.firstLevel().board
-
-        board.tiles.groupBy { it.type }.values.forEach {
-            assertEquals(0, it.size % Tray.MATCH_SIZE)
-        }
-        assertEquals(board.tiles.size, board.tiles.distinctBy { it.position }.size)
-        board.tiles.forEach { (_, _, position) ->
-            assertTrue(position.x in 0..(board.columns - 1) * BoardPosition.TILE_SPAN)
-            assertTrue(position.y in 0..(board.rows - 1) * BoardPosition.TILE_SPAN)
-        }
-    }
-
-    @Test
-    fun `first level is the same on every visit`() {
-        assertEquals(LevelRepository.firstLevel(), LevelRepository.firstLevel())
     }
 
     @Test

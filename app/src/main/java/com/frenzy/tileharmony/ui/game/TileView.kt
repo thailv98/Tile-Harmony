@@ -21,6 +21,7 @@ class TileView @JvmOverloads constructor(
     var tile: Tile? = null
         private set
 
+    private var hinted = false
     private var pulse: ObjectAnimator? = null
 
     init {
@@ -29,10 +30,18 @@ class TileView @JvmOverloads constructor(
 
     /** Shows [tile]; a [covered] tile is dimmed and disabled, a [hinted] one is highlighted. */
     fun showTile(tile: Tile, covered: Boolean = false, hinted: Boolean = false) {
+        // Boards have over a hundred tiles and most stay the same from move to move, so resources
+        // are only loaded when they change.
+        val previous = this.tile
         this.tile = tile
-        setBackgroundResource(if (hinted) R.drawable.bg_tile_hint else R.drawable.bg_tile)
-        setImageResource(tile.type.icon)
-        contentDescription = context.getString(tile.type.label)
+        if (previous == null || hinted != this.hinted) {
+            setBackgroundResource(if (hinted) R.drawable.bg_tile_hint else R.drawable.bg_tile)
+        }
+        if (previous?.type != tile.type) {
+            setImageResource(tile.type.icon)
+            contentDescription = context.getString(tile.type.label)
+        }
+        this.hinted = hinted
         isEnabled = !covered
         imageAlpha = if (covered) COVERED_ALPHA else OPAQUE
         setPulsing(hinted)

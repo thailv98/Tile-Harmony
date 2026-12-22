@@ -1,74 +1,32 @@
 package com.frenzy.tileharmony.data
 
-import com.frenzy.tileharmony.model.Board
-import com.frenzy.tileharmony.model.BoardPosition
+import com.frenzy.tileharmony.model.GameMode
 import com.frenzy.tileharmony.model.Level
-import com.frenzy.tileharmony.model.Tile
-import com.frenzy.tileharmony.model.TileType
-import com.frenzy.tileharmony.model.Tray
 import kotlin.random.Random
 
-/** Source of level definitions. There is currently a single three-layer level. */
+/** Source of boards: the numbered levels and one challenge per day. Works entirely offline. */
 object LevelRepository {
 
-    const val FIRST_LEVEL = 1
+    val LEVEL_COUNT = LevelCatalog.LEVELS.size
 
-    private const val COLUMNS = 6
-    private const val ROWS = 7
+    /** Layouts used for daily challenges: varied, but neither trivial nor the hardest. */
+    private val DAILY_LAYOUTS = LevelCatalog.LEVELS.subList(20, 45)
+    private const val DAILY_TYPES = 9
+    private const val DAILY_SEED_OFFSET = 1_000_000
 
-    /**
-     * One map per layer, bottom first; '#' is a tile. Odd layers are offset by half a tile
-     * right and down.
-     */
-    private val LAYERS = listOf(
-        listOf(
-            ".####.",
-            "######",
-            "######",
-            "######",
-            "######",
-            "######",
-            ".####."
-        ),
-        listOf(
-            ".###.",
-            "#####",
-            "#####",
-            "#####",
-            "#####",
-            ".###."
-        ),
-        listOf(
-            "......",
-            "......",
-            "..##..",
-            ".####.",
-            "..##..",
-            "......",
-            "......"
-        )
-    )
+    fun level(number: Int): Level = Level(number, generateLevel(number).board)
 
-    fun firstLevel(): Level = Level(FIRST_LEVEL, Board(COLUMNS, ROWS, createTiles(seed = FIRST_LEVEL)))
+    /** The challenge of [day], counted in days since 1970. The same day always gives the same board. */
+    fun daily(day: Int): Level = Level(day, generateDaily(day).board, GameMode.DAILY)
 
-    /** Deals every type in complete triples; the seed keeps a level identical on each visit. */
-    private fun createTiles(seed: Int): List<Tile> {
-        val positions = LAYERS.flatMapIndexed(::parseLayer)
-        val types = List(positions.size) { TileType.values()[it / Tray.MATCH_SIZE % TileType.values().size] }
-            .shuffled(Random(seed))
-        return positions.mapIndexed { index, position -> Tile(index, types[index], position) }
+    internal fun generateLevel(number: Int): GeneratedBoard {
+        require(number in 1..LEVEL_COUNT) { "There is no level $number" }
+        return BoardGenerator.generate(LevelCatalog.LEVELS[number - 1], seed = number)
     }
 
-    private fun parseLayer(layer: Int, map: List<String>): List<BoardPosition> {
-        val offset = layer % 2
-        return map.flatMapIndexed { row, line ->
-            line.indices.filter { line[it] == '#' }.map { column ->
-                BoardPosition(
-                    layer = layer,
-                    x = column * BoardPosition.TILE_SPAN + offset,
-                    y = row * BoardPosition.TILE_SPAN + offset
-                )
-            }
-        }
+    internal fun generateDaily(day: Int): GeneratedBoard {
+        val seed = DAILY_SEED_OFFSET + day
+        val config = DAILY_LAYOUTS.random(Random(seed)).copy(types = DAILY_TYPES)
+        return BoardGenerator.generate(config, seed)
     }
 }

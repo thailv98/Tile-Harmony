@@ -1,27 +1,34 @@
 package com.frenzy.tileharmony.ui.result
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
+import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
-import com.frenzy.tileharmony.data.GamePreferences
-import com.frenzy.tileharmony.model.GameOutcome
+import androidx.lifecycle.ViewModel
+import com.frenzy.tileharmony.R
+import com.frenzy.tileharmony.model.GameMode
+import com.frenzy.tileharmony.progress.GameSummary
 
-/** Reads the finished game from the launching intent's extras and records its score. */
-class ResultViewModel(application: Application, handle: SavedStateHandle) : AndroidViewModel(application) {
+/** Presents a finished game, which the game screen has already recorded. */
+class ResultViewModel(handle: SavedStateHandle) : ViewModel() {
 
-    private val preferences = GamePreferences(application)
+    val summary: GameSummary = requireNotNull(handle[EXTRA_SUMMARY]) { "Result opened without a summary" }
 
-    val won: Boolean = handle.get<String>(EXTRA_OUTCOME) == GameOutcome.WON.name
-    val score: Int = handle[EXTRA_SCORE] ?: 0
-    val bestScore: Int
+    val result = summary.result
+    val won: Boolean = result.won
+    val isDaily: Boolean = result.mode == GameMode.DAILY
+    val hasNextLevel: Boolean = summary.nextLevel != null
 
-    init {
-        preferences.recordScore(score)
-        bestScore = preferences.bestScore
+    /** A completed daily challenge is over for the day. */
+    val canPlayAgain: Boolean = !(isDaily && won)
+
+    @StringRes
+    val message: Int = when {
+        !won -> R.string.result_lost_message
+        isDaily -> R.string.result_daily_message
+        result.stars == 3 -> R.string.result_won_message
+        else -> R.string.result_stars_message
     }
 
     companion object {
-        const val EXTRA_OUTCOME = "outcome"
-        const val EXTRA_SCORE = "score"
+        const val EXTRA_SUMMARY = "summary"
     }
 }
