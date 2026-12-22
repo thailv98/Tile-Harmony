@@ -4,8 +4,11 @@ import android.animation.ObjectAnimator
 import android.animation.PropertyValuesHolder
 import android.animation.ValueAnimator
 import android.content.Context
+import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import android.view.View
+import androidx.annotation.DrawableRes
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.widget.AppCompatImageView
 import com.frenzy.tileharmony.R
 import com.frenzy.tileharmony.model.Tile
@@ -35,10 +38,10 @@ class TileView @JvmOverloads constructor(
         val previous = this.tile
         this.tile = tile
         if (previous == null || hinted != this.hinted) {
-            setBackgroundResource(if (hinted) R.drawable.bg_tile_hint else R.drawable.bg_tile)
+            background = sharedDrawable(if (hinted) R.drawable.bg_tile_hint else R.drawable.bg_tile)
         }
         if (previous?.type != tile.type) {
-            setImageResource(tile.type.icon)
+            setImageDrawable(sharedDrawable(tile.type.icon))
             contentDescription = context.getString(tile.type.label)
         }
         this.hinted = hinted
@@ -55,6 +58,13 @@ class TileView @JvmOverloads constructor(
         contentDescription = null
         isEnabled = false
     }
+
+    /** Like loading the drawable, but reads each resource only once: a board shows a few images many times. */
+    private fun sharedDrawable(@DrawableRes id: Int): Drawable? =
+        drawableStates[id]?.newDrawable(resources)
+            ?: AppCompatResources.getDrawable(context, id)?.also { drawable ->
+                drawable.constantState?.let { drawableStates[id] = it }
+            }
 
     private fun setPulsing(pulsing: Boolean) {
         if (pulsing == (pulse != null)) return
@@ -90,6 +100,8 @@ class TileView @JvmOverloads constructor(
     }
 
     companion object {
+        private val drawableStates = mutableMapOf<Int, Drawable.ConstantState>()
+
         /** Tiles are slightly taller than wide to leave room for their visible edge. */
         const val HEIGHT_RATIO = 1.1f
 

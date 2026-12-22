@@ -12,10 +12,12 @@ import kotlinx.coroutines.launch
 /** Exposes the player's saved progress; it is null until it has been loaded. */
 open class ProgressViewModel(application: Application) : AndroidViewModel(application) {
 
+    protected val progressRepository = ProgressRepository(application)
+
     private val _progress = MutableLiveData<PlayerProgress>()
     val progress: LiveData<PlayerProgress> = _progress
 
     init {
-        viewModelScope.launch { ProgressRepository(application).progress.collect { _progress.value = it } }
+        viewModelScope.launch { progressRepository.progress.collect { _progress.value = it } }
     }
 }

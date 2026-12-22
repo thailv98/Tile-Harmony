@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="viewModel"
+            type="com.frenzy.tileharmony.ui.shop.ShopViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/page_margin"
+        android:paddingVertical="12dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageButton
+                android:id="@+id/btnBack"
+                style="@style/IconButton"
+                android:contentDescription="@string/back"
+                app:srcCompat="@drawable/ic_back" />
+
+            <TextView
+                style="@style/HeaderTitle"
+                android:text="@string/shop" />
+
+            <TextView
+                style="@style/CoinPill"
+                android:layout_gravity="end|center_vertical"
+                android:contentDescription="@{@string/coins_description(viewModel.progress.coins)}"
+                android:text="@{String.valueOf(viewModel.progress.coins)}"
+                android:visibility="@{viewModel.progress == null ? View.INVISIBLE : View.VISIBLE}"
+                app:drawableStartCompat="@drawable/ic_coin" />
+        </FrameLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="12dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:text="@string/premium"
+                        android:textAppearance="@style/Text.Value"
+                        app:drawableStartCompat="@drawable/ic_star_on" />
+
+                    <TextView
+                        android:id="@+id/tvPremiumBenefits"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textAppearance="@style/Text.Muted" />
+
+                    <Button
+                        android:id="@+id/btnPremium"
+                        style="@style/Button.Primary"
+                        android:layout_marginTop="12dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tvCoinsUse"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textAppearance="@style/Text.Muted" />
+
+                    <LinearLayout
+                        android:id="@+id/coinPacks"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/loading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+
+                <LinearLayout
+                    android:id="@+id/unavailable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/shop_unavailable"
+                        android:textAppearance="@style/Text.Muted" />
+
+                    <Button
+                        android:id="@+id/btnRetry"
+                        style="@style/Button"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/retry" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnRestore"
+                    style="@style/Button"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/restore_purchases" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</layout>

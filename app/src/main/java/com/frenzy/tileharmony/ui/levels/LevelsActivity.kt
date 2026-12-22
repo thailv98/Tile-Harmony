@@ -5,10 +5,13 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import com.frenzy.tileharmony.app
+import com.frenzy.tileharmony.audio.Sound
 import com.frenzy.tileharmony.databinding.ActivityLevelsBinding
 import com.frenzy.tileharmony.model.GameMode
 import com.frenzy.tileharmony.ui.common.ProgressViewModel
 import com.frenzy.tileharmony.ui.common.applyEdgeToEdge
+import com.frenzy.tileharmony.ui.common.onTap
 import com.frenzy.tileharmony.ui.game.GameActivity
 
 class LevelsActivity : AppCompatActivity() {
@@ -26,6 +29,7 @@ class LevelsActivity : AppCompatActivity() {
         val adapter = LevelAdapter()
         binding.levelGrid.adapter = adapter
         binding.levelGrid.setOnItemClickListener { _, _, position, _ ->
+            app.audio.play(Sound.TAP)
             startActivity(GameActivity.newIntent(this, GameMode.LEVEL, adapter.getItem(position)))
         }
         var scrolled = savedInstanceState != null
@@ -34,7 +38,7 @@ class LevelsActivity : AppCompatActivity() {
             if (!scrolled) binding.levelGrid.setSelection(progress.currentLevel - 1)
             scrolled = true
         }
-        binding.btnBack.setOnClickListener { finish() }
+        binding.btnBack.onTap { finish() }
     }
 
     companion object {

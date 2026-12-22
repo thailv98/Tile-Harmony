@@ -6,6 +6,9 @@ import com.frenzy.tileharmony.model.Tray
 
 enum class GameStatus { PLAYING, WON, LOST }
 
+/** The kinds of help, each with a limited number of uses per game. */
+enum class Booster { UNDO, SHUFFLE, HINT }
+
 /** A tile selection, with what is needed to take it back. */
 data class Move(val tile: Tile, val trayBefore: Tray, val scoreBefore: Int)
 
@@ -17,39 +20,42 @@ data class GameState(
     val status: GameStatus = GameStatus.PLAYING,
     /** Tiles the current hint points at; picking all of them completes a triple if there are several. */
     val hintedTileIds: Set<Int> = emptySet(),
-    val undosLeft: Int = USES_PER_GAME,
-    val shufflesLeft: Int = USES_PER_GAME,
-    val hintsLeft: Int = USES_PER_GAME,
+    val usesLeft: Map<Booster, Int> = emptyMap(),
+    /** How often help was used, whether free or bought. */
+    val helpUsed: Int = 0,
     val moves: List<Move> = emptyList()
 ) {
     val isPlaying: Boolean
         get() = status == GameStatus.PLAYING
 
-    val canUndo: Boolean
-        get() = isPlaying && undosLeft > 0 && moves.isNotEmpty()
+    /** Whether [booster] would do something now, regardless of the uses left. */
+    fun isUseful(booster: Booster): Boolean = isPlaying && when (booster) {
+        Booster.UNDO -> moves.isNotEmpty()
+        // Shuffling a single remaining type would change nothing.
+        Booster.SHUFFLE -> board.tiles.distinctBy { it.type }.size > 1
+        // Not while a hint is already showing.
+        Booster.HINT -> hintedTileIds.isEmpty()
+    }
 
-    /** Shuffling a single remaining type would change nothing. */
-    val canShuffle: Boolean
-        get() = isPlaying && shufflesLeft > 0 && board.tiles.distinctBy { it.type }.size > 1
+    fun usesLeft(booster: Booster): Int = usesLeft[booster] ?: 0
 
-    /** False while a hint is already showing. */
-    val canHint: Boolean
-        get() = isPlaying && hintsLeft > 0 && hintedTileIds.isEmpty()
+    fun canUse(booster: Booster): Boolean = isUseful(booster) && usesLeft(booster) > 0
 
-    /** Stars for a won game: three without help, two with up to three uses of help, else one. */
+    internal fun afterUsing(booster: Booster) = copy(
+        usesLeft = usesLeft + (booster to usesLeft(booster) - 1),
+        helpUsed = helpUsed + 1
+    )
+
+    /** Stars for a won game: three without help, two with little help, else one. */
     val stars: Int
         get() = when {
             status != GameStatus.WON -> 0
             helpUsed == 0 -> 3
-            helpUsed <= USES_PER_GAME -> 2
+            helpUsed <= HELP_FOR_TWO_STARS -> 2
             else -> 1
         }
 
-    private val helpUsed: Int
-        get() = 3 * USES_PER_GAME - undosLeft - shufflesLeft - hintsLeft
-
-    companion object {
-        /** How often each of Undo, Shuffle and Hint can be used in one game. */
-        const val USES_PER_GAME = 3
+    private companion object {
+        const val HELP_FOR_TWO_STARS = 3
     }
 }

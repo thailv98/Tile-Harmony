@@ -15,7 +15,9 @@ data class PlayerProgress(
     val tilesMatched: Int = 0,
     /** Days whose challenge was completed, counted in days since 1970. */
     val dailyDays: Set<Int> = emptySet(),
-    val achievements: Set<Achievement> = emptySet()
+    val achievements: Set<Achievement> = emptySet(),
+    /** Bought in the shop. Kept here so that it also works offline. */
+    val premium: Boolean = false
 ) {
     val levelsCompleted: Int
         get() = levelStars.size

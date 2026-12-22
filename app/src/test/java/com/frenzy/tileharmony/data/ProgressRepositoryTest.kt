@@ -78,6 +78,35 @@ class ProgressRepositoryTest {
     }
 
     @Test
+    fun `coins can only be spent if there are enough`() {
+        appRun { it.creditPurchase("a", 50) }
+        assertEquals(listOf(true, false), appRun { listOf(it.spendCoins(30), it.spendCoins(30)) })
+        assertEquals(20, appRun { it.progress.first().coins })
+    }
+
+    @Test
+    fun `a purchase is credited once, even after a restart`() {
+        assertEquals(true, appRun { it.creditPurchase("a", 500) })
+        assertEquals(false, appRun { it.creditPurchase("a", 500) })
+        assertEquals(true, appRun { it.creditPurchase("b", 500) })
+        assertEquals(1000, appRun { it.progress.first().coins })
+    }
+
+    @Test
+    fun `premium and bought coins survive playing and a restart`() {
+        appRun {
+            it.setPremium(true)
+            it.creditPurchase("a", 500)
+            it.record(win(1, 3))
+        }
+        val progress = appRun { it.progress.first() }
+        assertEquals(true, progress.premium)
+        // Twice the 50 for the level, and two achievements.
+        assertEquals(500 + 100 + 20, progress.coins)
+        assertEquals(false, appRun { it.creditPurchase("a", 500) })
+    }
+
+    @Test
     fun `damaged values are ignored`() {
         runBlocking {
             val job = Job()

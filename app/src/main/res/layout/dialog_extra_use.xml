@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_card"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textAppearance="@style/Text.Heading" />
+
+        <TextView
+            android:id="@+id/tvCoins"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/Text.Muted" />
+
+        <Button
+            android:id="@+id/btnConfirm"
+            style="@style/Button.Primary"
+            android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnCancel"
+            style="@style/Button"
+            android:layout_marginTop="12dp"
+            android:text="@string/cancel" />
+    </LinearLayout>
+</layout>

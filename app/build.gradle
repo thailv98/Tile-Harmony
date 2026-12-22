@@ -10,7 +10,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 35
         versionCode 1
-        versionName "0.1.0"
+        versionName "1.0.0"
     }
 
     buildTypes {
@@ -30,6 +30,11 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
+    testOptions {
+        // Lets unit tests create the Activity that starts a purchase.
+        unitTests.returnDefaultValues = true
+    }
+
     kotlin {
         jvmToolchain(17)
     }
@@ -40,6 +45,7 @@ dependencies {
     implementation "androidx.constraintlayout:constraintlayout:$constraintlayout_version"
     implementation "androidx.activity:activity-ktx:$activity_version"
     implementation "androidx.datastore:datastore-preferences:$datastore_version"
+    implementation "com.android.billingclient:billing:$billing_version"
 
     testImplementation 'junit:junit:4.13.2'
 }

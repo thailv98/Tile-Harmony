@@ -14,7 +14,8 @@
         android:layout_height="match_parent"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:paddingHorizontal="@dimen/page_margin"
+        android:paddingVertical="12dp">
 
         <FrameLayout
             android:layout_width="match_parent"

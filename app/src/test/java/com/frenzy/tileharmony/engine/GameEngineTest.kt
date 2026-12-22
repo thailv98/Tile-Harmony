@@ -172,7 +172,7 @@ class GameEngineTest {
         val before = engine.state
         engine.selectTile(2)
         assertTrue(engine.undo())
-        assertEquals(before.copy(undosLeft = before.undosLeft - 1), engine.state)
+        assertEquals(before.afterUsing(Booster.UNDO), engine.state)
     }
 
     @Test
@@ -188,9 +188,9 @@ class GameEngineTest {
     fun `undo needs a move and stops after its uses are spent`() {
         val engine = eightTypes()
         assertFalse(engine.undo())
-        assertEquals(GameState.USES_PER_GAME, engine.state.undosLeft)
+        assertEquals(GameEngine.FREE_USES, engine.state.usesLeft(Booster.UNDO))
         engine.select(*oneOfEach(5))
-        repeat(GameState.USES_PER_GAME) { assertTrue(engine.undo()) }
+        repeat(GameEngine.FREE_USES) { assertTrue(engine.undo()) }
         assertFalse(engine.undo())
         assertEquals(2, engine.state.tray.tiles.size)
     }
@@ -231,7 +231,7 @@ class GameEngineTest {
         assertEquals(before.board.tiles.map { it.type }.sorted(), after.board.tiles.map { it.type }.sorted())
         assertEquals(before.tray, after.tray)
         assertEquals(before.score, after.score)
-        assertEquals(before.shufflesLeft - 1, after.shufflesLeft)
+        assertEquals(before.usesLeft(Booster.SHUFFLE) - 1, after.usesLeft(Booster.SHUFFLE))
     }
 
     @Test
@@ -258,10 +258,10 @@ class GameEngineTest {
     fun `shuffle is refused when only one type is left or its uses are spent`() {
         val single = flat(*triples(SUN))
         assertFalse(single.shuffle())
-        assertEquals(GameState.USES_PER_GAME, single.state.shufflesLeft)
+        assertEquals(GameEngine.FREE_USES, single.state.usesLeft(Booster.SHUFFLE))
 
         val engine = eightTypes()
-        repeat(GameState.USES_PER_GAME) { assertTrue(engine.shuffle()) }
+        repeat(GameEngine.FREE_USES) { assertTrue(engine.shuffle()) }
         assertFalse(engine.shuffle())
     }
 
@@ -273,7 +273,7 @@ class GameEngineTest {
         engine.select(3, 4)
         assertTrue(engine.hint())
         assertEquals(setOf(5), engine.state.hintedTileIds)
-        assertEquals(GameState.USES_PER_GAME - 1, engine.state.hintsLeft)
+        assertEquals(GameEngine.FREE_USES - 1, engine.state.usesLeft(Booster.HINT))
     }
 
     @Test
@@ -310,7 +310,7 @@ class GameEngineTest {
         engine.select(*oneOfEach(6))
         // One slot is left and every type in the tray still needs two tiles.
         assertFalse(engine.hint())
-        assertEquals(GameState.USES_PER_GAME, engine.state.hintsLeft)
+        assertEquals(GameEngine.FREE_USES, engine.state.usesLeft(Booster.HINT))
     }
 
     // Whole games
@@ -374,6 +374,29 @@ class GameEngineTest {
         assertEquals(2, win { repeat(3) { shuffle() } })
         assertEquals(1, win { repeat(3) { shuffle() }; hint() })
         assertEquals("a lost game has no stars", 0, eightTypes().apply { select(*oneOfEach(7)) }.state.stars)
+    }
+
+    @Test
+    fun `a bought use works once and counts as help`() = Booster.values().forEach { booster ->
+        val engine = GameEngine(LevelRepository.level(MIXED_LEVEL), usesPerBooster = 0)
+        engine.selectTile(engine.state.board.availableTiles.first().id)
+        assertTrue(engine.state.isUseful(booster))
+        assertFalse(booster.name, engine.use(booster))
+
+        engine.addUse(booster)
+        assertEquals(0, engine.state.helpUsed)
+        assertTrue(booster.name, engine.use(booster))
+        assertEquals(1, engine.state.helpUsed)
+        assertEquals(0, engine.state.usesLeft(booster))
+        assertFalse(booster.name, engine.use(booster))
+    }
+
+    @Test
+    fun `premium games start with more uses but the same board`() {
+        val level = LevelRepository.level(MIXED_LEVEL)
+        val premium = GameEngine(level, GameEngine.PREMIUM_USES).state
+        Booster.values().forEach { assertEquals(GameEngine.PREMIUM_USES, premium.usesLeft(it)) }
+        assertEquals(GameEngine(level).state.board, premium.board)
     }
 
     private companion object {

@@ -89,6 +89,17 @@ class ProgressRulesTest {
         assertEquals(after.coins, summary.totalCoins)
     }
 
+    @Test
+    fun `premium doubles coins for playing but changes nothing else`() {
+        val (free, freeSummary) = ProgressRules.record(PlayerProgress(), level(1))
+        val (premium, premiumSummary) = ProgressRules.record(PlayerProgress(premium = true), level(1))
+        assertEquals(2 * freeSummary.coinsEarned, premiumSummary.coinsEarned)
+        assertEquals(free, premium.copy(premium = false, coins = free.coins))
+
+        val daily = ProgressRules.record(PlayerProgress(premium = true), daily(100)).second
+        assertEquals(2 * ProgressRules.COINS_DAILY, daily.coinsEarned)
+    }
+
     // Statistics
 
     @Test

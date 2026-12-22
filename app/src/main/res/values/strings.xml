@@ -22,9 +22,14 @@
     <string name="level_format">Level %1$d</string>
     <string name="score">Score</string>
     <string name="tray_description">Tray, %1$d of %2$d slots filled</string>
-    <string name="undo_description">Undo, %1$d left</string>
-    <string name="shuffle_description">Shuffle, %1$d left</string>
-    <string name="hint_description">Hint, %1$d left</string>
+    <string name="undo">Undo</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="hint">Hint</string>
+    <string name="buy_use" translatable="false">+</string>
+    <string name="booster_description">%1$s, %2$d left</string>
+    <string name="booster_buy_description">%1$s, none left, one more for %2$d coins</string>
+    <string name="board_cleared">Board cleared!</string>
+    <string name="tray_full">The tray is full</string>
     <string name="no_hint">No safe move here. Try Shuffle or Undo.</string>
 
     <!-- Pause dialog -->
@@ -32,6 +37,33 @@
     <string name="resume">Resume</string>
     <string name="end_game">End game</string>
     <string name="home">Home</string>
+
+    <!-- Buying one more use of a booster -->
+    <string name="extra_use_title">One more %1$s?</string>
+    <string name="extra_use_balance">You have %1$d coins</string>
+    <string name="extra_use_confirm">Use %1$d coins</string>
+    <string name="get_coins">Get coins</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Shop -->
+    <string name="shop">Shop</string>
+    <string name="open_shop">%1$d coins, open shop</string>
+    <string name="premium">Premium</string>
+    <string name="premium_benefits">Use each kind of help %1$d times per game, not %2$d\nDouble coins for levels and daily challenges\nOne payment, yours for good</string>
+    <string name="premium_active">Active</string>
+    <string name="coins_use">In a game, %1$d coins buy one more Undo, Shuffle or Hint.</string>
+    <string name="no_price">Not available</string>
+    <string name="shop_unavailable">The shop needs Google Play and an internet connection. You can play everything without it.</string>
+    <string name="retry">Try again</string>
+    <string name="restore_purchases">Restore purchases</string>
+    <string name="shop_premium_bought">Thank you! Premium is active.</string>
+    <string name="shop_coins_bought">Thank you! Your coins have been added.</string>
+    <string name="shop_pending">Your payment is being processed. You get your purchase once it is complete.</string>
+    <string name="shop_cancelled">Purchase cancelled. You were not charged.</string>
+    <string name="shop_failed">The purchase did not go through. Please try again.</string>
+    <string name="shop_offline">Google Play cannot be reached. Please try again later.</string>
+    <string name="shop_restored">Your purchases have been restored.</string>
+    <string name="shop_nothing_to_restore">There are no purchases to restore.</string>
 
     <!-- Settings -->
     <string name="back">Back</string>

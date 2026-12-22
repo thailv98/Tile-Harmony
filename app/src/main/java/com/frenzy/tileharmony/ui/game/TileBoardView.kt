@@ -13,7 +13,8 @@ import kotlin.math.roundToInt
 
 /**
  * Renders a [Board] as layered [TileView]s, scaled to the largest size that fits and centred.
- * When the board changes, only the affected tiles are updated, with an animation.
+ * When the board changes, only the affected tiles are updated, with an animation. The first board is
+ * built over several frames, because large ones would otherwise freeze slow devices.
  */
 class TileBoardView @JvmOverloads constructor(
     context: Context,
@@ -26,7 +27,7 @@ class TileBoardView @JvmOverloads constructor(
             if (field == value) return
             val previous = field
             field = value
-            updateTiles(animate = previous != null && isLaidOut)
+            if (previous == null) addNextTiles() else updateTiles(animate = isLaidOut)
         }
 
     /** Ids of the tiles to highlight. Settable from layouts (`app:hintedTiles`). */
@@ -40,13 +41,31 @@ class TileBoardView @JvmOverloads constructor(
     /** Called when an uncovered tile is tapped. */
     var onTileClick: ((TileView, Tile) -> Unit)? = null
 
+    /** Called once, when all tiles of the first board have been added. */
+    var onReady: (() -> Unit)? = null
+
+    private val addNextTiles = Runnable { addNextTiles() }
+
     init {
         clipChildren = false
     }
 
     private fun tileViews(): List<TileView> = List(childCount) { getChildAt(it) as TileView }
 
+    private fun addNextTiles() {
+        val tiles = board?.tiles.orEmpty().sortedWith(DRAWING_ORDER)
+        tiles.drop(childCount).take(TILES_PER_FRAME).forEach { addView(createTileView(it, popIn = false)) }
+        if (childCount < tiles.size) postOnAnimation(addNextTiles) else reportReady()
+    }
+
+    private fun reportReady() {
+        onReady?.invoke()
+        onReady = null
+    }
+
     private fun updateTiles(animate: Boolean) {
+        // Also adds the tiles that addNextTiles() has not added yet.
+        removeCallbacks(addNextTiles)
         val tiles = board?.tiles.orEmpty().associateBy { it.id }
         val existing = tileViews().associateBy { it.tile?.id }
         // Removed tiles disappear at once: the tray takes over and shows them flying in.
@@ -60,11 +79,13 @@ class TileBoardView @JvmOverloads constructor(
                 else -> show(view, tile)
             }
         }
+        reportReady()
     }
 
     private fun createTileView(tile: Tile, popIn: Boolean) = TileView(context).also { view ->
         view.isHapticFeedbackEnabled = isHapticFeedbackEnabled
-        view.isSoundEffectsEnabled = isSoundEffectsEnabled
+        // The game plays its own sounds.
+        view.isSoundEffectsEnabled = false
         show(view, tile)
         view.setOnClickListener { view.tile?.let { onTileClick?.invoke(view, it) } }
         if (popIn) {
@@ -125,6 +146,7 @@ class TileBoardView @JvmOverloads constructor(
     private companion object {
         /** Lower layers first, so that upper layers are drawn, and tapped, on top. */
         val DRAWING_ORDER = compareBy<Tile>({ it.position.layer }, { it.id })
+        const val TILES_PER_FRAME = 8
         const val POP_IN_MS = 240L
         const val HALF_FLIP_MS = 130L
     }

@@ -9,6 +9,7 @@ import com.frenzy.tileharmony.databinding.ActivityAchievementsBinding
 import com.frenzy.tileharmony.databinding.HeaderStatisticsBinding
 import com.frenzy.tileharmony.ui.common.ProgressViewModel
 import com.frenzy.tileharmony.ui.common.applyEdgeToEdge
+import com.frenzy.tileharmony.ui.common.onTap
 
 /** The player's statistics and achievements. */
 class AchievementsActivity : AppCompatActivity() {
@@ -30,7 +31,7 @@ class AchievementsActivity : AppCompatActivity() {
         val adapter = AchievementAdapter()
         binding.list.adapter = adapter
         viewModel.progress.observe(this) { adapter.progress = it }
-        binding.btnBack.setOnClickListener { finish() }
+        binding.btnBack.onTap { finish() }
     }
 
     companion object {

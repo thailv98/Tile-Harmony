@@ -9,6 +9,10 @@ object ProgressRules {
     const val COINS_FIRST_CLEAR = 20
     const val COINS_PER_NEW_STAR = 10
     const val COINS_DAILY = 50
+    const val PREMIUM_COIN_FACTOR = 2
+
+    /** Price of one more use of a booster in the current game. */
+    const val EXTRA_USE_PRICE = 30
 
     /** Returns the updated progress and what to show the player. */
     fun record(before: PlayerProgress, result: GameResult): Pair<PlayerProgress, GameSummary> {
@@ -51,13 +55,20 @@ object ProgressRules {
         val firstClear = if (previous == 0) COINS_FIRST_CLEAR else 0
         return progress.copy(
             levelStars = progress.levelStars.take(level - 1) + best + progress.levelStars.drop(level),
-            coins = progress.coins + firstClear + (best - previous) * COINS_PER_NEW_STAR
+            coins = progress.coins + reward(firstClear + (best - previous) * COINS_PER_NEW_STAR, progress)
         )
     }
 
     /** Pays once per day. */
     private fun completeDaily(progress: PlayerProgress, day: Int): PlayerProgress {
         if (day in progress.dailyDays) return progress
-        return progress.copy(dailyDays = progress.dailyDays + day, coins = progress.coins + COINS_DAILY)
+        return progress.copy(dailyDays = progress.dailyDays + day, coins = progress.coins + dailyReward(progress))
     }
+
+    /** What completing a daily challenge pays this player. */
+    fun dailyReward(progress: PlayerProgress): Int = reward(COINS_DAILY, progress)
+
+    /** Premium players earn more by playing; achievements pay everyone the same. */
+    private fun reward(coins: Int, progress: PlayerProgress): Int =
+        if (progress.premium) coins * PREMIUM_COIN_FACTOR else coins
 }

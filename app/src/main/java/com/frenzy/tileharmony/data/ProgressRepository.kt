@@ -6,6 +6,7 @@ import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.SharedPreferencesMigration
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -43,6 +44,38 @@ class ProgressRepository(private val store: DataStore<Preferences>) {
         return summary
     }
 
+    /** Takes [amount] coins if the player has that many, and returns whether it did. */
+    suspend fun spendCoins(amount: Int): Boolean {
+        var spent = false
+        store.edit { preferences ->
+            val coins = preferences[COINS] ?: 0
+            spent = coins >= amount
+            if (spent) preferences[COINS] = coins - amount
+        }
+        return spent
+    }
+
+    /**
+     * Adds bought coins. A purchase is reported again until Google Play knows that it was used up, so
+     * its token is saved together with the coins. Returns false if it was credited before.
+     */
+    suspend fun creditPurchase(token: String, coins: Int): Boolean {
+        var isNew = false
+        store.edit { preferences ->
+            val credited = preferences[CREDITED_PURCHASES].orEmpty()
+            isNew = token !in credited
+            if (isNew) {
+                preferences[CREDITED_PURCHASES] = credited + token
+                preferences[COINS] = (preferences[COINS] ?: 0) + coins
+            }
+        }
+        return isNew
+    }
+
+    suspend fun setPremium(premium: Boolean) {
+        store.edit { it[PREMIUM] = premium }
+    }
+
     private fun read(preferences: Preferences) = PlayerProgress(
         levelStars = preferences[LEVEL_STARS].orEmpty().split(SEPARATOR)
             .map { it.toIntOrNull() }.takeWhile { it in 1..3 }.filterNotNull()
@@ -56,9 +89,11 @@ class ProgressRepository(private val store: DataStore<Preferences>) {
         tilesMatched = preferences[TILES_MATCHED] ?: 0,
         dailyDays = preferences[DAILY_DAYS].orEmpty().mapNotNull { it.toIntOrNull() }.toSet(),
         achievements = preferences[ACHIEVEMENTS].orEmpty()
-            .mapNotNull { name -> Achievement.values().find { it.name == name } }.toSet()
+            .mapNotNull { name -> Achievement.values().find { it.name == name } }.toSet(),
+        premium = preferences[PREMIUM] ?: false
     )
 
+    /** Writes everything a game can change; [PlayerProgress.premium] is not part of that. */
     private fun write(preferences: MutablePreferences, progress: PlayerProgress) {
         preferences[LEVEL_STARS] = progress.levelStars.joinToString(SEPARATOR)
         preferences[COINS] = progress.coins
@@ -84,6 +119,8 @@ class ProgressRepository(private val store: DataStore<Preferences>) {
         val TILES_MATCHED = intPreferencesKey("tiles_matched")
         val DAILY_DAYS = stringSetPreferencesKey("daily_days")
         val ACHIEVEMENTS = stringSetPreferencesKey("achievements")
+        val PREMIUM = booleanPreferencesKey("premium")
+        val CREDITED_PURCHASES = stringSetPreferencesKey("credited_purchases")
 
         /** The best score used to live next to the settings; it is moved over on first use. */
         val Context.progressStore by preferencesDataStore(

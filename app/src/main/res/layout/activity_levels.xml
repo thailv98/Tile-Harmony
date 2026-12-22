@@ -4,6 +4,8 @@
 
     <data>
 
+        <import type="android.view.View" />
+
         <import type="com.frenzy.tileharmony.data.LevelRepository" />
 
         <variable
@@ -16,7 +18,8 @@
         android:layout_height="match_parent"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:paddingHorizontal="@dimen/page_margin"
+        android:paddingVertical="12dp">
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -29,17 +32,15 @@
                 app:srcCompat="@drawable/ic_back" />
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="@string/levels"
-                android:textAppearance="@style/Text.Title" />
+                style="@style/HeaderTitle"
+                android:text="@string/levels" />
 
             <TextView
                 style="@style/CoinPill"
                 android:layout_gravity="end|center_vertical"
                 android:contentDescription="@{@string/coins_description(viewModel.progress.coins)}"
                 android:text="@{String.valueOf(viewModel.progress.coins)}"
+                android:visibility="@{viewModel.progress == null ? View.INVISIBLE : View.VISIBLE}"
                 app:drawableStartCompat="@drawable/ic_coin" />
         </FrameLayout>
 
@@ -49,7 +50,8 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             android:text="@{@string/levels_summary(viewModel.progress.levelsCompleted, LevelRepository.INSTANCE.LEVEL_COUNT, viewModel.progress.totalStars, LevelRepository.INSTANCE.LEVEL_COUNT * 3)}"
-            android:textAppearance="@style/Text.Muted" />
+            android:textAppearance="@style/Text.Muted"
+            android:visibility="@{viewModel.progress == null ? View.INVISIBLE : View.VISIBLE}" />
 
         <GridView
             android:id="@+id/levelGrid"
@@ -58,9 +60,10 @@
             android:clipToPadding="false"
             android:horizontalSpacing="8dp"
             android:listSelector="@android:color/transparent"
-            android:numColumns="5"
+            android:numColumns="@integer/level_columns"
             android:paddingBottom="12dp"
             android:scrollbars="none"
-            android:verticalSpacing="8dp" />
+            android:verticalSpacing="8dp"
+            android:visibility="@{viewModel.progress == null ? View.INVISIBLE : View.VISIBLE}" />
     </LinearLayout>
 </layout>

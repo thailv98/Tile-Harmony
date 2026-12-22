@@ -4,6 +4,8 @@
 
     <data>
 
+        <import type="android.view.View" />
+
         <variable
             name="viewModel"
             type="com.frenzy.tileharmony.ui.common.ProgressViewModel" />
@@ -14,7 +16,8 @@
         android:layout_height="match_parent"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:paddingHorizontal="@dimen/page_margin"
+        android:paddingVertical="12dp">
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -27,17 +30,16 @@
                 app:srcCompat="@drawable/ic_back" />
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
+                style="@style/HeaderTitle"
                 android:text="@string/achievements"
-                android:textAppearance="@style/Text.Heading" />
+                app:autoSizeMaxTextSize="22sp" />
 
             <TextView
                 style="@style/CoinPill"
                 android:layout_gravity="end|center_vertical"
                 android:contentDescription="@{@string/coins_description(viewModel.progress.coins)}"
                 android:text="@{String.valueOf(viewModel.progress.coins)}"
+                android:visibility="@{viewModel.progress == null ? View.INVISIBLE : View.VISIBLE}"
                 app:drawableStartCompat="@drawable/ic_coin" />
         </FrameLayout>
 
@@ -51,6 +53,7 @@
             android:dividerHeight="8dp"
             android:listSelector="@android:color/transparent"
             android:paddingBottom="12dp"
-            android:scrollbars="none" />
+            android:scrollbars="none"
+            android:visibility="@{viewModel.progress == null ? View.INVISIBLE : View.VISIBLE}" />
     </LinearLayout>
 </layout>

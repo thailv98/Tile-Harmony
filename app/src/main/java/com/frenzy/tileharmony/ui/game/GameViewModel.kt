@@ -1,79 +1,105 @@
 package com.frenzy.tileharmony.ui.game
 
 import android.app.Application
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.frenzy.tileharmony.data.GamePreferences
 import com.frenzy.tileharmony.data.LevelRepository
-import com.frenzy.tileharmony.data.ProgressRepository
+import com.frenzy.tileharmony.engine.Booster
 import com.frenzy.tileharmony.engine.GameEngine
+import com.frenzy.tileharmony.engine.GameState
 import com.frenzy.tileharmony.engine.SelectResult
 import com.frenzy.tileharmony.model.GameMode
 import com.frenzy.tileharmony.model.GameSettings
 import com.frenzy.tileharmony.model.Tray
 import com.frenzy.tileharmony.progress.GameResult
 import com.frenzy.tileharmony.progress.GameSummary
+import com.frenzy.tileharmony.progress.ProgressRules
+import com.frenzy.tileharmony.ui.common.ProgressViewModel
 import java.io.IOException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Passes the player's actions to the [GameEngine], publishes its state and records the result. */
-class GameViewModel(application: Application, handle: SavedStateHandle) : AndroidViewModel(application) {
+class GameViewModel(application: Application, handle: SavedStateHandle) : ProgressViewModel(application) {
 
     val settings: GameSettings = GamePreferences(application).settings
 
-    private val progressRepository = ProgressRepository(application)
+    val mode: GameMode = handle[EXTRA_MODE] ?: GameMode.LEVEL
+    val number: Int = handle[EXTRA_NUMBER] ?: 1
 
-    private val level = run {
-        val number = handle[EXTRA_NUMBER] ?: 1
-        if (handle.get<GameMode>(EXTRA_MODE) == GameMode.DAILY) LevelRepository.daily(number)
-        else LevelRepository.level(number)
-    }
-    private val engine = GameEngine(level)
+    /** Null while the board is being prepared. */
+    private var engine: GameEngine? = null
 
     /** Set as soon as the game is over or given up; nothing can be played after that. */
     private var finished = false
 
-    private val _state = MutableLiveData(GameUiState(level.mode, level.number, engine.state))
-    val state: LiveData<GameUiState> = _state
+    private val _state = MutableLiveData<GameState>()
+
+    /** Null while the board is being prepared. */
+    val state: LiveData<GameState> = _state
 
     private val _summary = MutableLiveData<GameSummary>()
 
     /** Available once the finished game has been saved. */
     val summary: LiveData<GameSummary> = _summary
 
+    init {
+        viewModelScope.launch {
+            val premium = progressRepository.progress.first().premium
+            engine = withContext(Dispatchers.Default) {
+                val level = if (mode == GameMode.DAILY) LevelRepository.daily(number) else LevelRepository.level(number)
+                GameEngine(level, if (premium) GameEngine.PREMIUM_USES else GameEngine.FREE_USES)
+            }
+            publish()
+        }
+    }
+
     fun selectTile(tileId: Int): SelectResult {
-        if (finished) return SelectResult.REJECTED
+        val engine = engine.takeUnless { finished } ?: return SelectResult.REJECTED
         val result = engine.selectTile(tileId)
         if (result != SelectResult.REJECTED) publish()
         if (!engine.state.isPlaying) finish()
         return result
     }
 
-    fun undo(): Boolean = act(engine::undo)
+    fun use(booster: Booster): Boolean {
+        val engine = engine.takeUnless { finished } ?: return false
+        return engine.use(booster).also { if (it) publish() }
+    }
 
-    fun shuffle(): Boolean = act(engine::shuffle)
-
-    fun hint(): Boolean = act(engine::hint)
-
-    private fun act(action: () -> Boolean): Boolean = (!finished && action()).also { if (it) publish() }
+    /** Buys one more use of [booster] for this game; [onBought] is called if the coins were enough. */
+    fun buyUse(booster: Booster, onBought: () -> Unit) {
+        viewModelScope.launch {
+            val paid = try {
+                progressRepository.spendCoins(ProgressRules.EXTRA_USE_PRICE)
+            } catch (e: IOException) {
+                false
+            }
+            if (!paid) return@launch
+            engine?.addUse(booster)
+            publish()
+            onBought()
+        }
+    }
 
     private fun publish() {
-        _state.value = GameUiState(level.mode, level.number, engine.state)
+        _state.value = engine?.state
     }
 
     /** Ends the game and records it, once. Giving up an unfinished game counts as a loss. */
     fun finish() {
-        if (finished) return
+        val game = engine?.state
+        if (finished || game == null) return
         finished = true
-        val game = engine.state
         val result = GameResult(
-            mode = level.mode,
-            number = level.number,
+            mode = mode,
+            number = number,
             stars = game.stars,
             score = game.score,
             tilesMatched = game.score / GameEngine.MATCH_SCORE * Tray.MATCH_SIZE

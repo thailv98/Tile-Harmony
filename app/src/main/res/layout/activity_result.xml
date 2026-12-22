@@ -79,6 +79,7 @@
                 android:textAppearance="@style/Text.Muted" />
 
             <LinearLayout
+                android:id="@+id/rewards"
                 android:layout_width="@dimen/menu_width"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"

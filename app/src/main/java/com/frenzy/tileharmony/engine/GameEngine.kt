@@ -13,10 +13,12 @@ enum class SelectResult { REJECTED, MOVED, MATCHED }
  * Every action either applies completely and replaces [state], or is invalid and leaves [state]
  * untouched. The only randomness is seeded by the level, so the same actions always give the same
  * game. Not thread-safe: call it from one thread.
+ *
+ * [usesPerBooster] is how often each [Booster] can be used without buying more.
  */
-class GameEngine(level: Level) {
+class GameEngine(level: Level, usesPerBooster: Int = FREE_USES) {
 
-    var state = GameState(level.board)
+    var state = GameState(level.board, usesLeft = Booster.values().associateWith { usesPerBooster })
         private set
 
     private val random = Random(level.number)
@@ -65,16 +67,15 @@ class GameEngine(level: Level) {
      */
     fun undo(): Boolean {
         val current = state
-        if (!current.canUndo) return false
+        if (!current.canUse(Booster.UNDO)) return false
         val move = current.moves.last()
         state = current.copy(
             board = current.board.with(move.tile),
             tray = move.trayBefore.copy(justMatched = emptyList()),
             score = move.scoreBefore,
             hintedTileIds = emptySet(),
-            undosLeft = current.undosLeft - 1,
             moves = current.moves.dropLast(1)
-        )
+        ).afterUsing(Booster.UNDO)
         return true
     }
 
@@ -84,7 +85,7 @@ class GameEngine(level: Level) {
      */
     fun shuffle(): Boolean {
         val current = state
-        if (!current.canShuffle) return false
+        if (!current.canUse(Booster.SHUFFLE)) return false
         val tiles = current.board.tiles
         val types = tiles.map { it.type }
 
@@ -100,9 +101,8 @@ class GameEngine(level: Level) {
 
         state = current.copy(
             board = board,
-            hintedTileIds = emptySet(),
-            shufflesLeft = current.shufflesLeft - 1
-        )
+            hintedTileIds = emptySet()
+        ).afterUsing(Booster.SHUFFLE)
         return true
     }
 
@@ -112,19 +112,30 @@ class GameEngine(level: Level) {
      */
     fun hint(): Boolean {
         val current = state
-        if (!current.canHint) return false
+        if (!current.canUse(Booster.HINT)) return false
         val tiles = HintFinder.findTriple(current.board, current.tray)
             .ifEmpty { listOfNotNull(HintFinder.findSafeTile(current.board, current.tray)) }
         if (tiles.isEmpty()) return false
-        state = current.copy(
-            hintedTileIds = tiles.map { it.id }.toSet(),
-            hintsLeft = current.hintsLeft - 1
-        )
+        state = current.copy(hintedTileIds = tiles.map { it.id }.toSet()).afterUsing(Booster.HINT)
         return true
+    }
+
+    /** Applies [booster] if possible, see [undo], [shuffle] and [hint]. */
+    fun use(booster: Booster): Boolean = when (booster) {
+        Booster.UNDO -> undo()
+        Booster.SHUFFLE -> shuffle()
+        Booster.HINT -> hint()
+    }
+
+    /** Adds one use of [booster] to this game. */
+    fun addUse(booster: Booster) {
+        state = state.copy(usesLeft = state.usesLeft + (booster to state.usesLeft(booster) + 1))
     }
 
     companion object {
         const val MATCH_SCORE = 100
+        const val FREE_USES = 3
+        const val PREMIUM_USES = 5
         private const val SHUFFLE_ATTEMPTS = 20
     }
 }

@@ -4,6 +4,8 @@
 
     <data>
 
+        <import type="com.frenzy.tileharmony.model.GameMode" />
+
         <variable
             name="viewModel"
             type="com.frenzy.tileharmony.ui.game.GameViewModel" />
@@ -27,7 +29,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@{viewModel.state.daily ? @string/daily_challenge : @string/level_format(viewModel.state.number)}"
+            android:text="@{viewModel.mode == GameMode.DAILY ? @string/daily_challenge : @string/level_format(viewModel.number)}"
             android:textAppearance="@style/Text.Title"
             app:layout_constraintBottom_toBottomOf="@id/btnPause"
             app:layout_constraintEnd_toEndOf="parent"
@@ -56,7 +58,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-6dp"
                 android:includeFontPadding="false"
-                android:text="@{String.valueOf(viewModel.state.game.score)}"
+                android:text="@{String.valueOf(viewModel.state.score)}"
                 android:textAppearance="@style/Text"
                 android:textColor="@color/gold"
                 android:textSize="20sp" />
@@ -68,12 +70,35 @@
             android:layout_height="0dp"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="12dp"
-            app:board="@{viewModel.state.game.board}"
-            app:hintedTiles="@{viewModel.state.game.hintedTileIds}"
+            app:board="@{viewModel.state.board}"
+            app:hintedTiles="@{viewModel.state.hintedTileIds}"
             app:layout_constraintBottom_toTopOf="@id/tray"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnPause" />
+
+        <ProgressBar
+            android:id="@+id/loading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@id/tileBoard"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tileBoard" />
+
+        <TextView
+            android:id="@+id/tvEnding"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="10dp"
+            android:textAppearance="@style/Text.Title"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/tileBoard"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tileBoard" />
 
         <com.frenzy.tileharmony.ui.game.TrayView
             android:id="@+id/tray"
@@ -83,15 +108,12 @@
             app:layout_constraintBottom_toTopOf="@id/btnUndo"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:tray="@{viewModel.state.game.tray}" />
+            app:layout_constraintWidth_max="@dimen/tray_max_width"
+            app:tray="@{viewModel.state.tray}" />
 
         <Button
             android:id="@+id/btnUndo"
             style="@style/Button.Booster"
-            android:alpha="@{viewModel.state.game.canUndo ? 1f : 0.4f}"
-            android:contentDescription="@{@string/undo_description(viewModel.state.game.undosLeft)}"
-            android:enabled="@{viewModel.state.game.canUndo}"
-            android:text="@{String.valueOf(viewModel.state.game.undosLeft)}"
             app:drawableStartCompat="@drawable/ic_undo"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnShuffle"
@@ -101,10 +123,6 @@
         <Button
             android:id="@+id/btnShuffle"
             style="@style/Button.Booster"
-            android:alpha="@{viewModel.state.game.canShuffle ? 1f : 0.4f}"
-            android:contentDescription="@{@string/shuffle_description(viewModel.state.game.shufflesLeft)}"
-            android:enabled="@{viewModel.state.game.canShuffle}"
-            android:text="@{String.valueOf(viewModel.state.game.shufflesLeft)}"
             app:drawableStartCompat="@drawable/ic_shuffle"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnHint"
@@ -113,10 +131,6 @@
         <Button
             android:id="@+id/btnHint"
             style="@style/Button.Booster"
-            android:alpha="@{viewModel.state.game.canHint ? 1f : 0.4f}"
-            android:contentDescription="@{@string/hint_description(viewModel.state.game.hintsLeft)}"
-            android:enabled="@{viewModel.state.game.canHint}"
-            android:text="@{String.valueOf(viewModel.state.game.hintsLeft)}"
             app:drawableStartCompat="@drawable/ic_hint"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

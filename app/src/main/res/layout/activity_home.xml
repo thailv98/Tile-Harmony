@@ -4,7 +4,7 @@
 
     <data>
 
-        <import type="com.frenzy.tileharmony.progress.ProgressRules" />
+        <import type="android.view.View" />
 
         <variable
             name="viewModel"
@@ -39,9 +39,10 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingTop="20dp">
+                    android:paddingTop="52dp">
 
                     <FrameLayout
+                        android:id="@+id/hero"
                         android:layout_width="250dp"
                         android:layout_height="152dp">
 
@@ -107,7 +108,7 @@
                         android:layout_marginTop="12dp"
                         android:alpha="@{viewModel.progress.dailyDays.contains(viewModel.today) ? 0.6f : 1f}"
                         android:enabled="@{viewModel.progress != null &amp;&amp; !viewModel.progress.dailyDays.contains(viewModel.today)}"
-                        android:text="@{viewModel.progress.dailyDays.contains(viewModel.today) ? @string/daily_done : @string/daily_open(ProgressRules.COINS_DAILY)}"
+                        android:text="@{viewModel.progress.dailyDays.contains(viewModel.today) ? @string/daily_done : @string/daily_open(viewModel.dailyReward)}"
                         android:textSize="17sp" />
 
                     <LinearLayout
@@ -131,10 +132,14 @@
             </ScrollView>
 
             <TextView
+                android:id="@+id/btnShop"
                 style="@style/CoinPill"
                 android:layout_marginTop="4dp"
-                android:contentDescription="@{@string/coins_description(viewModel.progress.coins)}"
+                android:contentDescription="@{@string/open_shop(viewModel.progress.coins)}"
+                android:soundEffectsEnabled="false"
                 android:text="@{String.valueOf(viewModel.progress.coins)}"
+                android:visibility="@{viewModel.progress == null ? View.INVISIBLE : View.VISIBLE}"
+                app:drawableEndCompat="@drawable/ic_plus"
                 app:drawableStartCompat="@drawable/ic_coin" />
 
             <ImageButton

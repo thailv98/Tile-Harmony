@@ -8,11 +8,14 @@ import android.view.animation.OvershootInterpolator
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import com.frenzy.tileharmony.R
+import com.frenzy.tileharmony.app
+import com.frenzy.tileharmony.audio.Sound
 import com.frenzy.tileharmony.databinding.ActivityResultBinding
 import com.frenzy.tileharmony.databinding.ItemUnlockedAchievementBinding
 import com.frenzy.tileharmony.model.GameMode
 import com.frenzy.tileharmony.progress.GameSummary
 import com.frenzy.tileharmony.ui.common.applyEdgeToEdge
+import com.frenzy.tileharmony.ui.common.onTap
 import com.frenzy.tileharmony.ui.game.GameActivity
 import com.frenzy.tileharmony.ui.home.HomeActivity
 
@@ -31,6 +34,10 @@ class ResultActivity : AppCompatActivity() {
         if (viewModel.won && animate) {
             listOf(binding.starLeft, binding.starMiddle, binding.starRight).forEachIndexed(::popIn)
         }
+        if (animate) riseIn(binding.rewards)
+        if (animate && viewModel.summary.newAchievements.isNotEmpty()) {
+            binding.root.postDelayed({ app.audio.play(Sound.REWARD) }, POP_FIRST_DELAY_MS + STAR_COUNT * POP_STAGGER_MS)
+        }
         viewModel.summary.newAchievements.forEachIndexed { index, achievement ->
             val item = ItemUnlockedAchievementBinding.inflate(layoutInflater, binding.achievements, true)
             item.icon.setImageResource(achievement.goal.icon)
@@ -40,9 +47,9 @@ class ResultActivity : AppCompatActivity() {
             if (animate) popIn(STAR_COUNT + index, item.root)
         }
 
-        binding.btnNext.setOnClickListener { viewModel.summary.nextLevel?.let { play(GameMode.LEVEL, it) } }
-        binding.btnPlayAgain.setOnClickListener { play(viewModel.result.mode, viewModel.result.number) }
-        binding.btnHome.setOnClickListener { startActivity(HomeActivity.newIntent(this)) }
+        binding.btnNext.onTap { viewModel.summary.nextLevel?.let { play(GameMode.LEVEL, it) } }
+        binding.btnPlayAgain.onTap { play(viewModel.result.mode, viewModel.result.number) }
+        binding.btnHome.onTap { startActivity(HomeActivity.newIntent(this)) }
     }
 
     private fun play(mode: GameMode, number: Int) {
@@ -59,7 +66,14 @@ class ResultActivity : AppCompatActivity() {
             .setStartDelay(POP_FIRST_DELAY_MS + order * POP_STAGGER_MS).setDuration(POP_MS)
     }
 
+    private fun riseIn(view: View) {
+        view.alpha = 0f
+        view.translationY = resources.getDimension(R.dimen.rise_distance)
+        view.animate().alpha(1f).translationY(0f).setStartDelay(RISE_DELAY_MS).setDuration(POP_MS)
+    }
+
     companion object {
+        private const val RISE_DELAY_MS = 150L
         private const val STAR_COUNT = 3
         private const val POP_FIRST_DELAY_MS = 250L
         private const val POP_STAGGER_MS = 160L

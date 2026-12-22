@@ -2,8 +2,15 @@
 <resources>
     <dimen name="screen_padding">20dp</dimen>
     <dimen name="icon_button">48dp</dimen>
+    <dimen name="rise_distance">24dp</dimen>
     <dimen name="button_width">240dp</dimen>
     <dimen name="menu_width">272dp</dimen>
     <dimen name="button_height">58dp</dimen>
+    <!-- Side margins of list screens; wide on tablets, so that lines and cards stay readable -->
+    <dimen name="page_margin">12dp</dimen>
+    <dimen name="tray_max_width">560dp</dimen>
+    <integer name="level_columns">5</integer>
     <dimen name="tray_slot_gap">2dp</dimen>
+    <!-- Centres header titles; values below 360dp of width give that up for more room -->
+    <dimen name="header_title_start">56dp</dimen>
 </resources>
