@@ -30,7 +30,7 @@ class BoardTest {
         val board = LevelRepository.firstLevel().board
 
         board.tiles.groupBy { it.type }.values.forEach {
-            assertEquals(0, it.size % LevelRepository.MATCH_SIZE)
+            assertEquals(0, it.size % Tray.MATCH_SIZE)
         }
         assertEquals(board.tiles.size, board.tiles.distinctBy { it.position }.size)
         board.tiles.forEach { (_, _, position) ->

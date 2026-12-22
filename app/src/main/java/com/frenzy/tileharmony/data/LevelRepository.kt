@@ -5,13 +5,13 @@ import com.frenzy.tileharmony.model.BoardPosition
 import com.frenzy.tileharmony.model.Level
 import com.frenzy.tileharmony.model.Tile
 import com.frenzy.tileharmony.model.TileType
+import com.frenzy.tileharmony.model.Tray
 import kotlin.random.Random
 
-/** Source of level definitions. Phase 1 ships a single three-layer level. */
+/** Source of level definitions. There is currently a single three-layer level. */
 object LevelRepository {
 
     const val FIRST_LEVEL = 1
-    const val MATCH_SIZE = 3
 
     private const val COLUMNS = 6
     private const val ROWS = 7
@@ -54,7 +54,7 @@ object LevelRepository {
     /** Deals every type in complete triples; the seed keeps a level identical on each visit. */
     private fun createTiles(seed: Int): List<Tile> {
         val positions = LAYERS.flatMapIndexed(::parseLayer)
-        val types = List(positions.size) { TileType.values()[it / MATCH_SIZE % TileType.values().size] }
+        val types = List(positions.size) { TileType.values()[it / Tray.MATCH_SIZE % TileType.values().size] }
             .shuffled(Random(seed))
         return positions.mapIndexed { index, position -> Tile(index, types[index], position) }
     }

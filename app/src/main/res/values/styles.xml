@@ -47,6 +47,16 @@
         <item name="android:textColor">@color/on_coral</item>
     </style>
 
+    <!-- Undo, Shuffle and Hint: an icon with the number of uses left -->
+    <style name="Button.Booster">
+        <item name="android:layout_width">92dp</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+        <item name="android:paddingBottom">5dp</item>
+    </style>
+
     <style name="IconButton" parent="">
         <item name="android:layout_width">@dimen/icon_button</item>
         <item name="android:layout_height">@dimen/icon_button</item>

@@ -15,13 +15,16 @@
     <string name="level_format">Level %1$d</string>
     <string name="score">Score</string>
     <string name="tray_description">Tray, %1$d of %2$d slots filled</string>
+    <string name="undo_description">Undo, %1$d left</string>
+    <string name="shuffle_description">Shuffle, %1$d left</string>
+    <string name="hint_description">Hint, %1$d left</string>
+    <string name="no_hint">No safe move here. Try Shuffle or Undo.</string>
 
     <!-- Pause dialog -->
     <string name="paused">Paused</string>
     <string name="resume">Resume</string>
     <string name="end_game">End game</string>
     <string name="home">Home</string>
-    <string name="preview_win">Preview win (debug)</string>
 
     <!-- Settings -->
     <string name="back">Back</string>
